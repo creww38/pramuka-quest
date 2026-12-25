@@ -1267,3 +1267,186 @@ h1, h2, h3 { text-wrap: balance; }
 .toast.show { visibility: visible; }
 /* Subtitle mono lebih lega dibaca */
 .container > .mono { line-height: 1.7; word-spacing: 0.08em; }
+
+/* =====================================================
+   v3: skala nyaman di HP + brutalism diperkuat.
+   Warna & font original tetap; yang berubah ritme ukuran
+   (lebih ringkas, tidak raksasa) dan karakter brutalism-nya
+   (shadow lebih tegas, stiker miring, pola titik, uppercase).
+   ===================================================== */
+
+:root {
+  --sh: 7px 7px 0 var(--ink);
+  --sh-lg: 10px 10px 0 var(--ink);
+  --sh-sm: 4px 4px 0 var(--ink);
+}
+[data-theme="dark"] {
+  --sh: 7px 7px 0 var(--ink);
+  --sh-lg: 10px 10px 0 var(--ink);
+  --sh-sm: 4px 4px 0 var(--ink);
+}
+
+/* Kotak tegas di mana-mana, tanpa sudut melengkung */
+*, *::before, *::after { border-radius: 0 !important; }
+
+body {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+/* Judul uppercase dengan bayangan keras khas brutalism */
+.hero-title, .section-title h2, .ft-big, .sheet-title, .dash-card h2, .empty-state h3 {
+  text-transform: uppercase;
+}
+.hero-title {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  text-shadow: 4px 4px 0 var(--yellow);
+}
+.hero-title .outline { text-shadow: 4px 4px 0 var(--pink); }
+.section-title { margin: 26px auto 14px; }
+.section-title h2 {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  text-shadow: 3px 3px 0 var(--teal);
+}
+.section-title .line { height: 4px; box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 25%, transparent); }
+.ft-big { font-size: clamp(2.2rem, 6vw, 4rem); text-shadow: 4px 4px 0 var(--violet); }
+.sheet-title { text-shadow: 3px 3px 0 var(--yellow); }
+.empty-state .big-mark { text-shadow: 5px 5px 0 var(--pink); }
+
+/* Skala desktop diringkas */
+.container { max-width: 1180px; }
+.item-head h3 { font-size: 1.25rem; text-transform: uppercase; }
+.hc-big { font-size: 2.2rem; }
+.stat-block .stat-value { font-size: 1.9rem; }
+.hero-sub { font-size: 16px; }
+
+/* Tombol & kontrol: chunky, uppercase, shadow tegas */
+.btn {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  box-shadow: 5px 5px 0 var(--ink);
+  min-height: 48px;
+}
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.pill { text-transform: uppercase; font-family: var(--display); font-weight: 700; box-shadow: var(--sh-sm); }
+.pill.active { background: var(--yellow); color: var(--ink); }
+.segmented { box-shadow: 5px 5px 0 var(--ink); }
+.segmented button { text-transform: uppercase; font-weight: 800; }
+.segmented button.active { background: var(--yellow); color: var(--ink); box-shadow: inset 0 -4px 0 var(--ink); }
+.search-bar input { border: var(--bd); box-shadow: var(--sh-sm); font-weight: 600; }
+.search-bar input:focus { box-shadow: 6px 6px 0 var(--violet); outline: none; }
+
+/* Stiker harga/XP dan badge selesai lebih berkarakter */
+.price-tag, .xp-tag {
+  transform: rotate(-3deg);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 55%, transparent);
+  font-size: 0.88rem;
+  padding: 4px 9px;
+}
+.done-badge { transform: rotate(-3deg); box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 55%, transparent); }
+.hero-sticker { transform: rotate(3deg); box-shadow: var(--sh-sm); text-transform: uppercase; }
+.xp-chip { transform: rotate(-1deg); }
+.logo-icon { transform: rotate(-5deg); }
+
+/* Kartu: shadow tegas, sedikit miring bergantian di grid */
+.item, .dash-card, .hero-card, .stat-block, .quest-row, .achievement-tile {
+  box-shadow: var(--sh);
+}
+.grid .item:nth-child(odd) { transform: rotate(-0.35deg); }
+.grid .item:nth-child(even) { transform: rotate(0.35deg); }
+.grid .item:hover { transform: rotate(0deg) translate(-2px, -2px); box-shadow: var(--sh-lg); }
+.achievement-tile .ach-mark { transform: rotate(-4deg); box-shadow: var(--sh-sm); }
+
+/* Progress bar bergaris diagonal */
+.progress { border: var(--bd); height: 18px; background: var(--paper); }
+.progress span {
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.28) 0 8px, transparent 8px 16px);
+}
+
+/* Quest & leaderboard */
+.quest-row .q-xp { transform: rotate(-2deg); border: 2px solid var(--ink); }
+.lb-row { box-shadow: var(--sh-sm); }
+
+/* Sheet & dialog */
+.sheet, .dialog { border-top: 5px solid var(--ink); box-shadow: var(--sh-lg); }
+.sheet-handle { height: 7px; background: var(--ink); box-shadow: 2px 2px 0 var(--pink); }
+.toast { text-transform: uppercase; font-family: var(--display); font-weight: 800; box-shadow: var(--sh); }
+
+/* Bottom nav: item aktif jadi stiker kuning */
+.bottom-nav a { text-transform: uppercase; font-family: var(--mono); letter-spacing: 0.04em; }
+.bottom-nav a.active {
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-1.5deg);
+}
+
+/* ---------- Khusus HP: ringkas & nyaman di jempol ---------- */
+@media (max-width: 720px) {
+  body { font-size: 15px; line-height: 1.55; background-size: 20px 20px; }
+
+  /* Marquee tetap tampil tapi tipis, biar brutalism-nya terasa */
+  .marquee { display: block; padding: 5px 0; }
+  .marquee-track { font-size: 10.5px; gap: 28px; }
+
+  .site-header { padding: calc(9px + env(safe-area-inset-top)) 14px 9px; gap: 10px; }
+  .logo { font-size: 17px; }
+  .logo-icon { width: 34px; height: 34px; }
+  .xp-chip { min-height: 40px; font-size: 12px; padding: 5px 10px 5px 5px; }
+  .theme-btn { min-height: 40px; }
+
+  .container { padding: 16px 14px 36px; }
+  .container h1 { font-size: clamp(1.7rem, 7.5vw, 2.4rem); line-height: 1.05; }
+
+  .hero { padding: 20px 14px 4px; gap: 16px; }
+  .hero-title { font-size: clamp(2.15rem, 10.5vw, 3rem); text-shadow: 3px 3px 0 var(--yellow); }
+  .hero-title .outline { text-shadow: 3px 3px 0 var(--pink); }
+  .hero-sub { font-size: 15px; margin-top: 14px; line-height: 1.55; }
+  .hero-sticker { font-size: 11.5px; padding: 7px 9px; }
+  .hero-main .btn { min-height: 50px; font-size: 13px; padding: 11px 12px; }
+  .hero-card { padding: 14px; }
+  .hc-big { font-size: 1.8rem; }
+
+  .section-title { margin: 20px auto 12px; gap: 10px; }
+  .section-title h2 { font-size: 1.4rem; text-shadow: 2.5px 2.5px 0 var(--teal); }
+
+  .grid { gap: 14px; }
+  .item-body { padding: 14px; gap: 8px; }
+  .item-head h3 { font-size: 1.12rem; }
+  .item .description, .description { font-size: 13.5px; line-height: 1.55; }
+  .price-tag, .xp-tag { font-size: 0.8rem; padding: 4px 8px; }
+  .card-actions .btn { flex: 1 1 auto; min-height: 48px; font-size: 12.5px; padding: 10px 10px; }
+  .btn { font-size: 13px; padding: 11px 14px; }
+  .btn-sm { min-height: 40px; font-size: 11.5px; padding: 8px 10px; }
+
+  .stat-block { padding: 12px; }
+  .stat-block .stat-value { font-size: 1.4rem; }
+  .stat-block .stat-label { font-size: 10.5px; }
+  .dash-card { padding: 14px; }
+  .dash-card h2 { font-size: 1.3rem; }
+  .dash-card .dash-avatar { width: 52px; height: 52px; font-size: 20px; }
+
+  .segmented button { min-height: 46px; padding: 9px 12px; font-size: 12.5px; }
+  .search-bar input { min-height: 50px; font-size: 16px; padding: 12px 14px; }
+  .pill { min-height: 40px; padding: 8px 13px; font-size: 12px; }
+
+  .quest-row { padding: 12px; gap: 10px; }
+  .quest-row .q-title { font-size: 13.5px; }
+  .lb-row { padding: 10px 12px; font-size: 13.5px; }
+
+  .sheet { padding-left: 16px; padding-right: 16px; }
+  .sheet-title { font-size: 1.45rem; }
+  .sheet-body { font-size: 14.5px; line-height: 1.6; }
+  .article-body p { font-size: 15.5px; line-height: 1.7; }
+
+  .bottom-nav { padding: 5px; gap: 3px; }
+  .bottom-nav a { min-height: 50px; font-size: 9.5px; padding: 5px 1px; }
+  .bottom-nav a .nav-icon { font-size: 17px; }
+
+  .site-footer { padding: 22px 14px 112px; }
+  .empty-state { padding: 36px 16px; }
+  .empty-state .big-mark { font-size: 3rem; }
+  .empty-state h3 { font-size: 1.25rem; }
+}

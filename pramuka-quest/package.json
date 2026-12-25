@@ -1,0 +1,28 @@
+{
+  "name": "pramuka-quest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Platform pembelajaran & komunitas Pramuka berbasis gamifikasi",
+  "workspaces": [
+    "apps/*",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n offline,server -c green,cyan \"npm:dev:offline\" \"npm:dev:server\"",
+    "dev:offline": "npm --workspace apps/offline run dev",
+    "dev:server": "npm --workspace server run dev",
+    "build": "npm --workspace apps/offline run build && npm --workspace server run build",
+    "lint": "eslint . --ext .ts,.tsx,.astro,.js",
+    "format": "prettier --write \"**/*.{ts,tsx,astro,js,json,md}\"",
+    "seed": "npm --workspace server run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

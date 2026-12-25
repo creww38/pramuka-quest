@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const articles = [
+  { slug: "sejarah-pramuka-dunia", title: "Sejarah Pramuka Dunia", category: "Sejarah", minutes: 6, xp: 10, color: "var(--violet)", mark: "SEJARAH", tag: "tag-new", tagLabel: "BARU" },
+  { slug: "cara-membaca-morse",    title: "Cara Membaca Sandi Morse", category: "Morse", minutes: 5, xp: 10, color: "var(--yellow)", mark: "MORSE", tag: "tag-hot", tagLabel: "POPULER" },
+];
+---
+
+<BaseLayout title="Artikel - Pramuka Quest">
+  <div class="container">
+    <div class="section-title" style="padding:0;">
+      <h2>Artikel</h2>
+      <span class="line"></span>
+    </div>
+
+    <div class="search-bar" style="padding:0;">
+      <input type="search" placeholder="Cari artikel pramuka..." />
+    </div>
+
+    <div class="pill-row" style="padding:0; margin-bottom:22px;">
+      <button class="pill active">semua</button>
+      <button class="pill">sejarah</button>
+      <button class="pill">morse</button>
+      <button class="pill">p3k</button>
+      <button class="pill">survival</button>
+      <button class="pill">navigasi</button>
+    </div>
+
+    <div class="grid grid-2">
+      {articles.map((a) => (
+        <a href={`/artikel/${a.slug}`} class="item item-wide" style={`--c:${a.color}`}>
+          <div class="item-media">
+            <span class={`tag ${a.tag}`}>{a.tagLabel}</span>
+            <figure><div class="icon-lg">{a.mark}</div></figure>
+          </div>
+          <div class="item-body">
+            <div class="item-head">
+              <h3>{a.title}</h3>
+              <span class="xp-tag">+{a.xp} XP</span>
+            </div>
+            <p class="description">
+              Kategori: {a.category} - {a.minutes} menit baca.
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Profil - Pramuka Quest">
+  <div class="container">
+    <div class="section-title" style="padding:0;">
+      <h2>Profil</h2>
+      <span class="line"></span>
+    </div>
+
+    <div class="dash-card" style="background:var(--lime); color:var(--ink); margin-bottom:22px;">
+      <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap;">
+        <div class="dash-avatar" style="background:var(--ink); color:var(--paper);">PM</div>
+        <div>
+          <h2 style="color:var(--ink);">Pramuka Muda</h2>
+          <p class="mono" style="opacity:.7; margin-top:4px;">
+            @PRAMUKA_MUDA - PENGGALANG - GUDEP 01.001
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="stat-block" style="--c:var(--yellow)">
+        <div class="stat-value">8</div>
+        <div class="stat-label">LEVEL</div>
+      </div>
+      <div class="stat-block" style="--c:var(--pink)">
+        <div class="stat-value">2450</div>
+        <div class="stat-label">XP</div>
+      </div>
+      <div class="stat-block" style="--c:var(--orange)">
+        <div class="stat-value">12</div>
+        <div class="stat-label">STREAK</div>
+      </div>
+      <div class="stat-block" style="--c:var(--teal)">
+        <div class="stat-value">6</div>
+        <div class="stat-label">BADGE</div>
+      </div>
+    </div>
+
+    <div class="item" style="--c:var(--paper); margin-top:22px;">
+      <div class="item-body">
+        <h3>Statistik Belajar</h3>
+        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+          <span class="mono">SKU SELESAI</span>
+          <b>8 / 10</b>
+        </div>
+        <div class="progress" style="margin-top:6px;"><span style="width:80%;"></span></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:16px;">
+          <span class="mono">SKK DIKUASAI</span>
+          <b>6 / 10</b>
+        </div>
+        <div class="progress progress-pink" style="margin-top:6px;"><span style="width:60%;"></span></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:16px;">
+          <span class="mono">ACHIEVEMENT</span>
+          <b>6 / 15</b>
+        </div>
+        <div class="progress progress-teal" style="margin-top:6px;"><span style="width:40%;"></span></div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

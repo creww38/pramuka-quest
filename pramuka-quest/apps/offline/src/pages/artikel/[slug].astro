@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const { slug } = Astro.params;
+const titles: Record<string, string> = {
+  "sejarah-pramuka-dunia": "Sejarah Pramuka Dunia",
+  "cara-membaca-morse": "Cara Membaca Sandi Morse",
+};
+const title = titles[slug || ""] || "Artikel";
+---
+
+<BaseLayout title={`${title} - Pramuka Quest`}>
+  <div class="container">
+    <a href="/artikel" class="btn btn-sm btn-yellow" style="margin-bottom:20px;">
+      Kembali
+    </a>
+
+    <article class="item" style="--c:var(--paper)">
+      <div class="item-media" style="aspect-ratio:2/1;">
+        <figure><div class="icon-lg">ARTIKEL</div></figure>
+      </div>
+      <div class="item-body">
+        <div class="item-head">
+          <h3 style="font-size:2rem;">{title}</h3>
+          <span class="xp-tag">+10 XP</span>
+        </div>
+        <p class="mono" style="opacity:.7;">KAK ADMIN - 6 MENIT BACA</p>
+        <hr />
+        <p>
+          Ini adalah konten artikel contoh. Pada produksi, konten diambil dari
+          Supabase dan di-cache di PouchDB untuk dibaca offline.
+        </p>
+        <p>
+          Pramuka Quest menyediakan banyak artikel seputar teknik kepramukaan,
+          sejarah, hingga P3K. Semua artikel tersedia offline setelah dibaca
+          pertama kali.
+        </p>
+        <div class="item" style="--c:var(--lime); margin-top:16px;">
+          <div class="item-body">
+            <p style="margin:0; font-weight:700;">
+              ARTIKEL SELESAI DIBACA - <span class="xp-tag">+10 XP</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

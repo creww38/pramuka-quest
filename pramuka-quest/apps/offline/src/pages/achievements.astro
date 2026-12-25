@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const achievements = [
+  { mark: "FC", name: "First Camp",      rarity: "common",    desc: "Menyelesaikan materi perkemahan pertama.",       color: "var(--paper)" },
+  { mark: "KM", name: "Knot Master",     rarity: "rare",      desc: "Menyelesaikan 10 materi tali-temali.",           color: "var(--teal)" },
+  { mark: "NV", name: "Navigator",       rarity: "rare",      desc: "Menyelesaikan materi navigasi.",                 color: "var(--teal)" },
+  { mark: "SR", name: "Survival Rookie", rarity: "uncommon",  desc: "Menyelesaikan 5 tantangan survival.",            color: "var(--lime)" },
+  { mark: "BW", name: "Bookworm",        rarity: "uncommon",  desc: "Membaca 20 artikel.",                            color: "var(--lime)" },
+  { mark: "SS", name: "SKU Starter",     rarity: "rare",      desc: "Menyelesaikan 5 SKU.",                           color: "var(--teal)" },
+  { mark: "SM", name: "SKU Master",      rarity: "legendary", desc: "Menyelesaikan seluruh SKU yang tersedia.",       color: "var(--yellow)" },
+  { mark: "7D", name: "7 Day Streak",    rarity: "rare",      desc: "Belajar 7 hari berturut-turut.",                 color: "var(--orange)" },
+];
+---
+
+<BaseLayout title="Achievement - Pramuka Quest">
+  <div class="container">
+    <div class="section-title" style="padding:0;">
+      <h2>Achievement</h2>
+      <span class="line"></span>
+    </div>
+
+    <p class="mono" style="opacity:.7; margin-bottom:20px;">
+      KUMPULKAN BADGE DARI SETIAP PENCAPAIANMU
+    </p>
+
+    <div class="grid">
+      {achievements.map((a) => (
+        <article class="achievement-tile" style={`--c:${a.color}`}>
+          <div class="ach-mark">{a.mark}</div>
+          <h3>{a.name}</h3>
+          <span class={`rarity-badge ${a.rarity}`}>{a.rarity}</span>
+          <p class="description">{a.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

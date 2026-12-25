@@ -1,0 +1,176 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Pramuka Quest" } = Astro.props;
+
+const navItems = [
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/sku", label: "SKU" },
+  { href: "/skk", label: "SKK" },
+  { href: "/saku", label: "Saku" },
+  { href: "/quest", label: "Quest" },
+  { href: "/achievements", label: "Achievement" },
+  { href: "/artikel", label: "Artikel" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ece7ff" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        try {
+          if (localStorage.getItem("pq-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>SELAMAT DATANG DI PRAMUKA QUEST</span>
+        <span>BELAJAR SKU &amp; SKK JADI MUDAH</span>
+        <span>KUMPULKAN XP DAN RAIH BADGE</span>
+        <span>BEKERJA OFFLINE KAPAN SAJA</span>
+        <span>SELAMAT DATANG DI PRAMUKA QUEST</span>
+        <span>BELAJAR SKU &amp; SKK JADI MUDAH</span>
+        <span>KUMPULKAN XP DAN RAIH BADGE</span>
+        <span>BEKERJA OFFLINE KAPAN SAJA</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a href="/" class="logo" aria-label="Pramuka Quest">
+        <span class="logo-icon">
+          <svg viewBox="0 0 512 512" width="22" aria-hidden="true">
+            <path d="M127.1 146.5c1.3 7.7 8 13.5 16 13.5h16.5c9.8 0 17.6-8.5 16.3-18-3.8-28.2-16.4-54.2-36.6-74.7-14.4-14.7-23.6-33.3-26.4-53.5C111.8 5.9 105 0 96.8 0H80.4C70.6 0 63 8.5 64.1 18c3.9 31.9 18 61.3 40.6 84.4 12 12.2 19.7 27.5 22.4 44.1zm112 0c1.3 7.7 8 13.5 16 13.5h16.5c9.8 0 17.6-8.5 16.3-18-3.8-28.2-16.4-54.2-36.6-74.7-14.4-14.7-23.6-33.3-26.4-53.5C223.8 5.9 217 0 208.8 0h-16.4c-9.8 0-17.5 8.5-16.3 18 3.9 31.9 18 61.3 40.6 84.4 12 12.2 19.7 27.5 22.4 44.1zM400 192H32c-17.7 0-32 14.3-32 32v192c0 53 43 96 96 96h192c53 0 96-43 96-96h16c61.8 0 112-50.2 112-112s-50.2-112-112-112zm0 160h-16v-96h16c26.5 0 48 21.5 48 48s-21.5 48-48 48z" />
+          </svg>
+        </span>
+        Pramuka Quest
+      </a>
+
+      <nav class="main-nav">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class={currentPath.startsWith(item.href) && item.href !== "/" ? "active" : ""}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="Ganti tema">
+          THEME
+        </button>
+        <button class="sync-btn" data-status="online" id="sync-btn" aria-label="Status sinkronisasi">
+          <span class="dot"></span>
+          <span id="sync-label">ONLINE</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="ft-big">PRAMUKA<br />QUEST</div>
+      <div class="ft-cols">
+        <div>
+          <h4>BELAJAR</h4>
+          <a href="/sku">SKU</a>
+          <a href="/skk">SKK</a>
+          <a href="/saku">Saku Pramuka</a>
+        </div>
+        <div>
+          <h4>PROGRESS</h4>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/quest">Quest</a>
+          <a href="/achievements">Achievement</a>
+        </div>
+        <div>
+          <h4>LAINNYA</h4>
+          <a href="/artikel">Artikel</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/profile">Profil</a>
+        </div>
+      </div>
+      <div class="ft-note">
+        PRAMUKA QUEST - PLATFORM BELAJAR PRAMUKA BERBASIS GAMIFIKASI - BEKERJA OFFLINE
+      </div>
+    </footer>
+
+    <nav class="bottom-nav">
+      <a href="/" class={currentPath === "/" ? "active" : ""}>
+        <span class="nav-icon">HOME</span>
+      </a>
+      <a href="/sku" class={currentPath.startsWith("/sku") ? "active" : ""}>
+        <span class="nav-icon">SKU</span>
+      </a>
+      <a href="/quest" class={currentPath.startsWith("/quest") ? "active" : ""}>
+        <span class="nav-icon">QUEST</span>
+      </a>
+      <a href="/saku" class={currentPath.startsWith("/saku") ? "active" : ""}>
+        <span class="nav-icon">SAKU</span>
+      </a>
+      <a href="/profile" class={currentPath.startsWith("/profile") ? "active" : ""}>
+        <span class="nav-icon">PROFIL</span>
+      </a>
+    </nav>
+
+    <div class="toast" id="toast"><span id="toast-text">Tersimpan!</span></div>
+
+    <script>
+      import { registerSyncStatus } from "../sync/syncStatus";
+      registerSyncStatus();
+
+      const themeBtn = document.getElementById("theme-toggle");
+      themeBtn?.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem("pq-theme", "light");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem("pq-theme", "dark");
+        }
+      });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+
+      (window as any).showToast = (msg: string) => {
+        const toast = document.getElementById("toast");
+        const text = document.getElementById("toast-text");
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      };
+    </script>
+  </body>
+</html>

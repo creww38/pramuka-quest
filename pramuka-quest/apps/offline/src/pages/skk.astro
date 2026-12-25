@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const categories = [
+  { name: "Kesehatan",          code: "KES", color: "var(--pink)" },
+  { name: "Teknologi",          code: "TEK", color: "var(--violet)" },
+  { name: "Seni",               code: "SEN", color: "var(--orange)" },
+  { name: "Olahraga",           code: "OLA", color: "var(--lime)" },
+  { name: "Lingkungan",         code: "LIN", color: "var(--teal)" },
+  { name: "Komunikasi",         code: "KOM", color: "var(--yellow)" },
+  { name: "Pertanian",          code: "TAN", color: "var(--orange)" },
+  { name: "Patriotisme",        code: "PAT", color: "var(--pink)" },
+  { name: "Teknik Kepramukaan", code: "TKN", color: "var(--violet)" },
+];
+---
+
+<BaseLayout title="SKK - Pramuka Quest">
+  <div class="container">
+    <div class="section-title" style="padding:0;">
+      <h2>Syarat Kecakapan Khusus</h2>
+      <span class="line"></span>
+    </div>
+
+    <div class="search-bar" style="padding:0;">
+      <input type="search" placeholder="Cari SKK (morse, P3K, renang...)" />
+    </div>
+
+    <div class="grid">
+      {categories.map((cat) => (
+        <a href="#" class="item" style={`--c:${cat.color}`}>
+          <div class="item-media">
+            <figure><div class="icon-lg">{cat.code}</div></figure>
+          </div>
+          <div class="item-body">
+            <div class="item-head">
+              <h3>{cat.name}</h3>
+            </div>
+            <p class="description">Purwa / Madya / Utama</p>
+            <span class="tag" style="position:static; transform:none; align-self:flex-start;">
+              LIHAT
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

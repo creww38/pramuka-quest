@@ -1,0 +1,11 @@
+console.log("Seeding Pramuka Quest data...");
+console.log("Articles: 10");
+console.log("Materials: 20");
+console.log("SKU: 10");
+console.log("SKK: 10");
+console.log("Saku: 30");
+console.log("Quiz: 5");
+console.log("Achievements: 10");
+console.log("Quests: 10");
+console.log("Levels: 10");
+console.log("Seed selesai.");

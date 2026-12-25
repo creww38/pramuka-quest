@@ -1,0 +1,158 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Pramuka Quest - Petualangan Belajar Pramuka">
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-sticker">BARU</div>
+      <h1 class="hero-title">
+        BELAJAR<br />
+        PRAMUKA<br />
+        <span class="outline">SERU.</span>
+      </h1>
+      <p class="hero-sub">
+        Selesaikan SKU &amp; SKK, kumpulkan XP, raih achievement, dan
+        jadi Pramuka <b>terampil</b> dengan cara yang menyenangkan.
+      </p>
+      <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="/dashboard" class="btn btn-violet">Mulai Petualangan</a>
+        <a href="/sku" class="btn btn-yellow">Pelajari SKU</a>
+        <a href="/saku" class="btn btn-yellow">Buka Saku</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-row"><span>STATUS</span><b>AKTIF</b></div>
+      <div class="hc-row"><span>LEVEL</span><b>10</b></div>
+      <div class="hc-row"><span>ACHIEVEMENT</span><b>15</b></div>
+      <div class="hc-row"><span>OFFLINE</span><b>YA</b></div>
+      <div class="hc-big">V.1.0</div>
+      <div class="hc-cat">Edisi Pramuka Indonesia</div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>Statistik</h2>
+    <span class="line"></span>
+  </div>
+
+  <section class="grid">
+    <div class="stat-block" style="--c:var(--lime)">
+      <div class="stat-value">10</div>
+      <div class="stat-label">LEVEL</div>
+    </div>
+    <div class="stat-block" style="--c:var(--yellow)">
+      <div class="stat-value">25+</div>
+      <div class="stat-label">ARTIKEL</div>
+    </div>
+    <div class="stat-block" style="--c:var(--pink)">
+      <div class="stat-value">100+</div>
+      <div class="stat-label">SAKU REF</div>
+    </div>
+    <div class="stat-block" style="--c:var(--teal)">
+      <div class="stat-value">15</div>
+      <div class="stat-label">ACHIEVEMENT</div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>Fitur Utama</h2>
+    <span class="line"></span>
+  </div>
+
+  <section class="grid">
+    <article class="item" style="--c:var(--yellow)">
+      <div class="item-media">
+        <figure><div class="icon-lg">SKU</div></figure>
+      </div>
+      <div class="item-body">
+        <div class="item-head"><h3>Sistem SKU</h3></div>
+        <p class="description">
+          Pelajari Syarat Kecakapan Umum secara terstruktur dengan progress
+          bar, checklist, dan validasi pembina.
+        </p>
+      </div>
+    </article>
+
+    <article class="item" style="--c:var(--pink)">
+      <div class="item-media">
+        <figure><div class="icon-lg">SKK</div></figure>
+      </div>
+      <div class="item-body">
+        <div class="item-head"><h3>SKK &amp; Badge</h3></div>
+        <p class="description">
+          Kuasai keahlian khusus, raih badge langka, dan tunjukkan
+          pencapaianmu kepada teman satu regu.
+        </p>
+      </div>
+    </article>
+
+    <article class="item" style="--c:var(--lime)">
+      <div class="item-media">
+        <figure><div class="icon-lg">SAKU</div></figure>
+      </div>
+      <div class="item-body">
+        <div class="item-head"><h3>Saku Pramuka</h3></div>
+        <p class="description">
+          Referensi cepat morse, semaphore, simpul, hingga P3K.
+          Bisa dibuka kapan saja tanpa internet.
+        </p>
+      </div>
+    </article>
+
+    <article class="item" style="--c:var(--teal)">
+      <div class="item-media">
+        <figure><div class="icon-lg">OFF</div></figure>
+      </div>
+      <div class="item-body">
+        <div class="item-head"><h3>Bekerja Offline</h3></div>
+        <p class="description">
+          Belajar di mana saja. Data disimpan lokal dan tersinkron
+          otomatis saat kembali online.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-title">
+    <h2>Artikel Terbaru</h2>
+    <span class="line"></span>
+  </div>
+
+  <section class="grid grid-2">
+    <a href="/artikel/sejarah-pramuka-dunia" class="item item-wide" style="--c:var(--violet)">
+      <div class="item-media">
+        <span class="tag tag-new">BARU</span>
+        <figure><div class="icon-lg" style="color:var(--paper);">SEJARAH</div></figure>
+      </div>
+      <div class="item-body">
+        <div class="item-head">
+          <h3>Sejarah Pramuka Dunia</h3>
+          <span class="xp-tag">+10 XP</span>
+        </div>
+        <p class="description">
+          Perjalanan Gerakan Pramuka dari Baden-Powell hingga
+          berkembang di Indonesia. 6 menit baca.
+        </p>
+      </div>
+    </a>
+
+    <a href="/artikel/cara-membaca-morse" class="item item-wide" style="--c:var(--yellow)">
+      <div class="item-media">
+        <span class="tag tag-hot">POPULER</span>
+        <figure><div class="icon-lg">MORSE</div></figure>
+      </div>
+      <div class="item-body">
+        <div class="item-head">
+          <h3>Cara Membaca Sandi Morse</h3>
+          <span class="xp-tag">+10 XP</span>
+        </div>
+        <p class="description">
+          Panduan lengkap morse untuk Penggalang dan Penegak.
+          5 menit baca.
+        </p>
+      </div>
+    </a>
+  </section>
+</BaseLayout>

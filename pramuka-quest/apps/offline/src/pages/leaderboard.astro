@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const entries = [
+  { rank: 1, name: "budi_scout",    xp: 3200, color: "var(--yellow)" },
+  { rank: 2, name: "siti_pramuka",  xp: 2980, color: "var(--lime)"   },
+  { rank: 3, name: "andi_explorer", xp: 2450, color: "var(--orange)" },
+  { rank: 4, name: "rara_scout",    xp: 2100, color: "var(--paper)"  },
+  { rank: 5, name: "dika_pramuka",  xp: 1900, color: "var(--paper)"  },
+];
+---
+
+<BaseLayout title="Leaderboard - Pramuka Quest">
+  <div class="container">
+    <div class="section-title" style="padding:0;">
+      <h2>Leaderboard</h2>
+      <span class="line"></span>
+    </div>
+
+    <div class="pill-row" style="padding:0; margin-bottom:22px;">
+      <button class="pill active">minggu ini</button>
+      <button class="pill">bulan ini</button>
+      <button class="pill">achievement</button>
+      <button class="pill">sku</button>
+      <button class="pill">skk</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      {entries.map((e) => (
+        <article class="item" style={`--c:${e.color}`}>
+          <div class="item-body" style="flex-direction:row; align-items:center; gap:18px;">
+            <div style="font-family:var(--display); font-weight:800; font-size:2rem; line-height:1; min-width:60px;">
+              #{e.rank}
+            </div>
+            <div style="flex:1;">
+              <b style="font-size:16px;">{e.name}</b>
+            </div>
+            <span class="price-tag" style="font-size:1rem;">{e.xp} XP</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

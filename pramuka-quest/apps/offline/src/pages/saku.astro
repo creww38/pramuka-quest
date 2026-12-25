@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const groups = [
+  { title: "Kode Kehormatan", code: "KODE", color: "var(--yellow)", items: ["Tri Satya", "Dasa Darma"] },
+  { title: "Sandi",           code: "SANDI",color: "var(--violet)", items: ["Morse", "Semaphore", "Sandi Kotak", "Sandi Rumput"] },
+  { title: "Teknik",          code: "TEKNIK",color:"var(--lime)",   items: ["Simpul", "Ikatan", "Pioneering"] },
+  { title: "P3K",             code: "P3K",  color: "var(--pink)",   items: ["Penanganan Luka", "Cedera Ringan"] },
+  { title: "Survival",        code: "SURV", color: "var(--teal)",   items: ["Bivak", "Api Unggun", "Orientasi Medan"] },
+  { title: "Perlengkapan",    code: "ALAT", color: "var(--orange)", items: ["Checklist Kemah", "Checklist Hiking"] },
+];
+---
+
+<BaseLayout title="Saku Pramuka - Pramuka Quest">
+  <div class="container">
+    <div class="section-title" style="padding:0;">
+      <h2>Saku Pramuka</h2>
+      <span class="line"></span>
+    </div>
+
+    <p class="mono" style="opacity:.7; margin-bottom:16px;">
+      REFERENSI CEPAT - BEKERJA OFFLINE
+    </p>
+
+    <div class="search-bar" style="padding:0;">
+      <input type="search" placeholder="Cari cepat (morse, simpul, P3K)" />
+    </div>
+
+    <div class="grid">
+      {groups.map((g) => (
+        <article class="item" style={`--c:${g.color}`}>
+          <div class="item-media">
+            <figure><div class="icon-lg">{g.code}</div></figure>
+          </div>
+          <div class="item-body">
+            <div class="item-head"><h3>{g.title}</h3></div>
+            <ul style="list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:6px;">
+              {g.items.map((item) => (
+                <li>
+                  <span class="tag" style="position:static; transform:none;">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

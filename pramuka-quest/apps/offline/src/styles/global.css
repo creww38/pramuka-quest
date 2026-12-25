@@ -1450,3 +1450,6 @@ body {
   .empty-state .big-mark { font-size: 3rem; }
   .empty-state h3 { font-size: 1.25rem; }
 }
+
+/* Judul kartu satu kata panjang (PERTOLONGAN, KEPEMIMPINAN) tidak keluar kartu */
+.item-head h3, .sheet-title, .dash-card h2 { overflow-wrap: anywhere; }

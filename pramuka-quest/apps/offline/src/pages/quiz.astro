@@ -9,7 +9,7 @@ const categories = ["semua", ...new Set(QUIZ.map((q) => q.category))];
   <div class="container">
     <div class="section-title" style="padding:0;"><h2>Quiz Pramuka</h2><span class="line"></span></div>
     <p class="mono" style="opacity:.7; margin-bottom:18px;">
-      {QUIZ.length} SOAL - SKOR TERBAIK <span data-bind="quizBest">-</span> - <span data-bind="quizSessions">0</span> SESI SELESAI
+      {QUIZ.length} SOAL · SKOR TERBAIK: <span data-bind="quizBest">-</span> · <span data-bind="quizSessions">0</span> SESI SELESAI
     </p>
 
     <div id="quiz-root">

@@ -1252,3 +1252,18 @@ h1, h2, h3 { text-wrap: balance; }
   .empty-state .big-mark { font-size: 3.6rem; }
   .article-body p { font-size: 16px; }
 }
+
+/* Perbaikan hasil cek visual browser (2026-12-25) */
+/* Badge SELESAI menggantikan price-tag XP agar tidak tumpang tindih */
+.materi-card.is-done .price-tag { visibility: hidden; }
+/* Price-tag miring tidak kepotong tepi kartu */
+.price-tag, .xp-tag { flex-shrink: 0; margin: 2px 5px 0 0; }
+.item-head > div { min-width: 0; }
+/* Garis judul section tidak menembus teks judul yang wrap */
+.section-title h2 { max-width: calc(100% - 52px); }
+.section-title .line { min-width: 32px; }
+/* Toast tidak mengintip di tepi bawah sebelum tampil */
+.toast { visibility: hidden; bottom: calc(26px + env(safe-area-inset-bottom)); }
+.toast.show { visibility: visible; }
+/* Subtitle mono lebih lega dibaca */
+.container > .mono { line-height: 1.7; word-spacing: 0.08em; }

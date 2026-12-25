@@ -1,50 +1,61 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ARTICLES } from "../../data/content";
 
-const articles = [
-  { slug: "sejarah-pramuka-dunia", title: "Sejarah Pramuka Dunia", category: "Sejarah", minutes: 6, xp: 10, color: "var(--violet)", mark: "SEJARAH", tag: "tag-new", tagLabel: "BARU" },
-  { slug: "cara-membaca-morse",    title: "Cara Membaca Sandi Morse", category: "Morse", minutes: 5, xp: 10, color: "var(--yellow)", mark: "MORSE", tag: "tag-hot", tagLabel: "POPULER" },
-];
+const categories = ["semua", ...new Set(ARTICLES.map((a) => a.category))];
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 ---
 
 <BaseLayout title="Artikel - Pramuka Quest">
-  <div class="container">
-    <div class="section-title" style="padding:0;">
-      <h2>Artikel</h2>
-      <span class="line"></span>
-    </div>
+  <div class="container" data-filter-scope>
+    <div class="section-title" style="padding:0;"><h2>Artikel</h2><span class="line"></span></div>
+    <p class="mono" style="opacity:.7; margin-bottom:16px;">
+      <span data-filter-count></span> - <span data-bind="articleRead">0</span> SUDAH DIBACA - SEMUA BISA DIBACA OFFLINE
+    </p>
 
     <div class="search-bar" style="padding:0;">
-      <input type="search" placeholder="Cari artikel pramuka..." />
+      <input type="search" data-search-input placeholder="Cari artikel pramuka..." aria-label="Cari artikel" />
     </div>
 
     <div class="pill-row" style="padding:0; margin-bottom:22px;">
-      <button class="pill active">semua</button>
-      <button class="pill">sejarah</button>
-      <button class="pill">morse</button>
-      <button class="pill">p3k</button>
-      <button class="pill">survival</button>
-      <button class="pill">navigasi</button>
+      {categories.map((cat, i) => (
+        <button type="button" class={`pill ${i === 0 ? "active" : ""}`} data-filter-btn={cat === "semua" ? "semua" : slug(cat)} aria-pressed={i === 0 ? "true" : "false"}>
+          {cat}
+        </button>
+      ))}
     </div>
 
-    <div class="grid grid-2">
-      {articles.map((a) => (
-        <a href={`/artikel/${a.slug}`} class="item item-wide" style={`--c:${a.color}`}>
+    <div class="grid grid-2" style="padding:0;">
+      {ARTICLES.map((a) => (
+        <article
+          class="item item-wide"
+          style={`--c:${a.color}`}
+          data-search-item
+          data-filter-value={slug(a.category)}
+          data-search-text={`${a.title} ${a.excerpt} ${a.category}`}
+        >
           <div class="item-media">
             <span class={`tag ${a.tag}`}>{a.tagLabel}</span>
+            <span class="done-badge" data-read-badge={a.slug} style="display:none;">SUDAH DIBACA</span>
             <figure><div class="icon-lg">{a.mark}</div></figure>
           </div>
           <div class="item-body">
-            <div class="item-head">
-              <h3>{a.title}</h3>
-              <span class="xp-tag">+{a.xp} XP</span>
+            <div class="item-head"><h3>{a.title}</h3><span class="xp-tag">+{a.xp} XP</span></div>
+            <p class="description">{a.excerpt}</p>
+            <p class="mono" style="opacity:.65;">{a.category.toUpperCase()} - {a.minutes} MENIT BACA</p>
+            <div class="card-actions">
+              <a href={`/artikel/${a.slug}`} class="btn btn-sm btn-violet">Baca Artikel</a>
+              <button class="btn btn-sm btn-yellow" type="button" data-bookmark={`artikel:${a.slug}`} aria-pressed="false">Simpan</button>
             </div>
-            <p class="description">
-              Kategori: {a.category} - {a.minutes} menit baca.
-            </p>
           </div>
-        </a>
+        </article>
       ))}
+    </div>
+
+    <div class="empty-state" data-filter-empty style="display:none; margin-top:10px;">
+      <div class="big-mark">?</div>
+      <h3>Tidak Ketemu</h3>
+      <p>Tidak ada artikel yang cocok dengan pencarianmu. Coba kata kunci lain.</p>
     </div>
   </div>
 </BaseLayout>

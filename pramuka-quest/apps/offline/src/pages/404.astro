@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Halaman Tidak Ditemukan - Pramuka Quest">
+  <div class="container">
+    <div class="empty-state" style="background:var(--yellow);">
+      <div class="big-mark">404</div>
+      <h3>Tersesat di Hutan?</h3>
+      <p>Halaman yang kamu cari tidak ditemukan. Kembali ke jalur utama dan lanjutkan petualanganmu.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="/" class="btn btn-violet">Ke Beranda</a>
+        <a href="/saku" class="btn">Buka Saku Pramuka</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

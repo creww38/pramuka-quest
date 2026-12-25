@@ -4,16 +4,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout title="Bookmark - Pramuka Quest">
   <div class="container">
-    <div class="section-title" style="padding:0;">
-      <h2>Bookmark</h2>
-      <span class="line"></span>
-    </div>
+    <div class="section-title" style="padding:0;"><h2>Bookmark</h2><span class="line"></span></div>
+    <p class="mono" style="opacity:.7; margin-bottom:20px;"><span data-bind="bookmarkCount">0</span> MATERI TERSIMPAN DI PERANGKAT INI</p>
 
-    <div class="empty-state">
+    <div class="grid grid-2" style="padding:0;" data-bookmark-list></div>
+
+    <div class="empty-state" data-bookmark-empty style="display:none;">
       <div class="big-mark">0</div>
       <h3>Belum Ada Materi Tersimpan</h3>
-      <p>Jelajahi materi dan simpan yang ingin kamu pelajari nanti.</p>
-      <a href="/artikel" class="btn btn-violet">Jelajahi Artikel</a>
+      <p>Tekan tombol Simpan pada artikel atau referensi Saku Pramuka untuk menyimpannya di sini.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="/artikel" class="btn btn-violet">Jelajahi Artikel</a>
+        <a href="/saku" class="btn btn-yellow">Buka Saku</a>
+      </div>
     </div>
   </div>
 </BaseLayout>

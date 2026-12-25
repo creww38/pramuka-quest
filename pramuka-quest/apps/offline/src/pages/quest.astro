@@ -1,61 +1,59 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { QUESTS } from "../data/content";
 
-const daily = [
-  { title: "Baca 1 artikel",      xp: 10, done: true  },
-  { title: "Pelajari 1 SKU",      xp: 20, done: true  },
-  { title: "Jawab 5 soal",        xp: 30, done: false },
-  { title: "Pelajari 1 teknik",   xp: 15, done: false },
-];
+const daily = QUESTS.filter((q) => q.type === "daily");
+const weekly = QUESTS.filter((q) => q.type === "weekly");
 ---
 
 <BaseLayout title="Quest - Pramuka Quest">
   <div class="container">
-    <div class="section-title" style="padding:0;">
-      <h2>Quest Hari Ini</h2>
-      <span class="line"></span>
-    </div>
+    <div class="section-title" style="padding:0;"><h2>Quest Hari Ini</h2><span class="line"></span></div>
+    <p class="mono" style="opacity:.7; margin-bottom:18px;">
+      PROGRESS OTOMATIS DARI AKTIVITASMU - <span data-bind="questToday">0/4</span> DIKLAIM - STREAK <span data-bind="streak">0</span> HARI
+    </p>
 
-    <div style="display:flex; flex-direction:column; gap:12px;">
+    <div style="display:flex; flex-direction:column; gap:14px;">
       {daily.map((q) => (
-        <label class={`quest-row ${q.done ? "done" : ""}`}>
-          <input type="checkbox" checked={q.done} />
-          <span class="q-title">{q.title}</span>
+        <article class="quest-row" data-quest-card={q.id} style={`background:${q.color};`}>
+          <div class="q-title">
+            <b>{q.title}</b>
+            <div style="font-weight:500; opacity:.8; font-size:13px; margin-top:2px;">{q.desc}</div>
+            <div class="progress" style="margin-top:8px; max-width:320px;"><span data-quest-progress></span></div>
+          </div>
+          <span class="mono" data-quest-progress-label>0/{q.target}</span>
           <span class="q-xp">+{q.xp} XP</span>
-        </label>
+          <a href={q.href} class="btn btn-sm">Kerjakan</a>
+          <button class="btn btn-sm" type="button" data-claim-quest={q.id} disabled>Belum Tercapai</button>
+        </article>
       ))}
     </div>
 
     <div class="item" style="--c:var(--yellow); margin-top:22px;">
       <div class="item-body">
-        <div class="item-head">
-          <h3>Daily Completion Bonus</h3>
-          <span class="price-tag">+50 XP</span>
+        <div class="item-head"><h3>Daily Completion Bonus</h3><span class="price-tag">+50 XP</span></div>
+        <p class="description">Klaim semua quest harian hari ini untuk membuka bonus tambahan.</p>
+        <div class="card-actions">
+          <button class="btn btn-violet" type="button" data-claim-bonus disabled>Selesaikan Semua Quest Dulu</button>
         </div>
-        <p class="description">
-          Selesaikan semua quest hari ini untuk bonus tambahan.
-        </p>
       </div>
     </div>
 
-    <div class="section-title" style="padding:0; margin-top:32px;">
-      <h2>Quest Mingguan</h2>
-      <span class="line"></span>
-    </div>
-
-    <div class="item" style="--c:var(--violet); color:var(--paper);">
-      <div class="item-body">
-        <div class="item-head">
-          <h3>Pramuka Minggu Ini</h3>
-          <span class="price-tag" style="background:var(--paper); color:var(--ink);">+250 XP</span>
-        </div>
-        <ul style="padding-left:20px; font-weight:600; line-height:1.9;">
-          <li>Membaca 5 artikel</li>
-          <li>Menyelesaikan 3 materi</li>
-          <li>Menyelesaikan 2 SKU</li>
-          <li>Mengikuti 1 quiz</li>
-        </ul>
-      </div>
+    <div class="section-title" style="padding:0; margin-top:36px;"><h2>Quest Mingguan</h2><span class="line"></span></div>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      {weekly.map((q) => (
+        <article class="quest-row" data-quest-card={q.id} style={`background:${q.color};`}>
+          <div class="q-title">
+            <b>{q.title}</b>
+            <div style="font-weight:500; opacity:.8; font-size:13px; margin-top:2px;">{q.desc}</div>
+            <div class="progress progress-violet" style="margin-top:8px; max-width:320px;"><span data-quest-progress></span></div>
+          </div>
+          <span class="mono" data-quest-progress-label>0/{q.target}</span>
+          <span class="q-xp">+{q.xp} XP</span>
+          <a href={q.href} class="btn btn-sm">Kerjakan</a>
+          <button class="btn btn-sm" type="button" data-claim-quest={q.id} disabled>Belum Tercapai</button>
+        </article>
+      ))}
     </div>
   </div>
 </BaseLayout>

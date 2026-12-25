@@ -1,13 +1,1 @@
-{
-  "name": "Pramuka Quest",
-  "short_name": "Pramuka Quest",
-  "description": "Platform pembelajaran Pramuka berbasis gamifikasi",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#ece7ff",
-  "theme_color": "#8b5cf6",
-  "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
-}
+{"background_color":"#ece7ff","categories":["education","games"],"description":"Platform pembelajaran Pramuka berbasis gamifikasi: SKU, SKK, Saku Pramuka, quest, dan quiz. Bekerja offline.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"/icon-maskable-512.png","type":"image/png"},{"purpose":"any","sizes":"any","src":"/icon.svg","type":"image/svg+xml"}],"lang":"id","name":"Pramuka Quest","orientation":"portrait","scope":"/","short_name":"Pramuka Quest","shortcuts":[{"icons":[{"sizes":"192x192","src":"/icon-192.png"}],"name":"Quest Hari Ini","url":"/quest"},{"icons":[{"sizes":"192x192","src":"/icon-192.png"}],"name":"Saku Pramuka","url":"/saku"},{"icons":[{"sizes":"192x192","src":"/icon-192.png"}],"name":"Quiz","url":"/quiz"}],"start_url":"/dashboard","theme_color":"#ece7ff"}

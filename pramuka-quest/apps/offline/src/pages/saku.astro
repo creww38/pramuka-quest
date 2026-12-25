@@ -1,49 +1,55 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { SAKU } from "../data/content";
 
-const groups = [
-  { title: "Kode Kehormatan", code: "KODE", color: "var(--yellow)", items: ["Tri Satya", "Dasa Darma"] },
-  { title: "Sandi",           code: "SANDI",color: "var(--violet)", items: ["Morse", "Semaphore", "Sandi Kotak", "Sandi Rumput"] },
-  { title: "Teknik",          code: "TEKNIK",color:"var(--lime)",   items: ["Simpul", "Ikatan", "Pioneering"] },
-  { title: "P3K",             code: "P3K",  color: "var(--pink)",   items: ["Penanganan Luka", "Cedera Ringan"] },
-  { title: "Survival",        code: "SURV", color: "var(--teal)",   items: ["Bivak", "Api Unggun", "Orientasi Medan"] },
-  { title: "Perlengkapan",    code: "ALAT", color: "var(--orange)", items: ["Checklist Kemah", "Checklist Hiking"] },
-];
+const categories = ["semua", ...new Set(SAKU.map((s) => s.category))];
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 ---
 
 <BaseLayout title="Saku Pramuka - Pramuka Quest">
-  <div class="container">
-    <div class="section-title" style="padding:0;">
-      <h2>Saku Pramuka</h2>
-      <span class="line"></span>
-    </div>
-
-    <p class="mono" style="opacity:.7; margin-bottom:16px;">
-      REFERENSI CEPAT - BEKERJA OFFLINE
-    </p>
+  <div class="container" data-filter-scope>
+    <div class="section-title" style="padding:0;"><h2>Saku Pramuka</h2><span class="line"></span></div>
+    <p class="mono" style="opacity:.7; margin-bottom:16px;">REFERENSI CEPAT - BEKERJA OFFLINE - <span data-filter-count></span></p>
 
     <div class="search-bar" style="padding:0;">
-      <input type="search" placeholder="Cari cepat (morse, simpul, P3K)" />
+      <input type="search" data-search-input placeholder="Cari cepat (morse, simpul, P3K)" aria-label="Cari referensi Saku Pramuka" />
     </div>
 
-    <div class="grid">
-      {groups.map((g) => (
-        <article class="item" style={`--c:${g.color}`}>
-          <div class="item-media">
-            <figure><div class="icon-lg">{g.code}</div></figure>
-          </div>
+    <div class="pill-row" style="padding:0; margin-bottom:20px;">
+      {categories.map((cat, i) => (
+        <button type="button" class={`pill ${i === 0 ? "active" : ""}`} data-filter-btn={cat === "semua" ? "semua" : slug(cat)} aria-pressed={i === 0 ? "true" : "false"}>
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid" style="padding:0;">
+      {SAKU.map((item) => (
+        <article
+          class="item"
+          style={`--c:${item.color}`}
+          data-search-item
+          data-filter-value={slug(item.category)}
+          data-search-text={`${item.title} ${item.summary} ${item.category} ${item.lines.join(" ")}`}
+        >
+          <div class="item-media"><figure><div class="icon-lg">{item.code}</div></figure></div>
           <div class="item-body">
-            <div class="item-head"><h3>{g.title}</h3></div>
-            <ul style="list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:6px;">
-              {g.items.map((item) => (
-                <li>
-                  <span class="tag" style="position:static; transform:none;">{item}</span>
-                </li>
-              ))}
-            </ul>
+            <span class="mono" style="opacity:.7; font-size:11px; text-transform:uppercase;">{item.category}</span>
+            <div class="item-head"><h3>{item.title}</h3></div>
+            <p class="description">{item.summary}</p>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-violet" type="button" data-open-sheet={`saku:${item.id}`}>Buka</button>
+              <button class="btn btn-sm btn-yellow" type="button" data-bookmark={`saku:${item.id}`} aria-pressed="false">Simpan</button>
+            </div>
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="empty-state" data-filter-empty style="display:none; margin-top:10px;">
+      <div class="big-mark">?</div>
+      <h3>Tidak Ketemu</h3>
+      <p>Tidak ada referensi yang cocok. Coba kata kunci lain, misalnya morse atau simpul.</p>
     </div>
   </div>
 </BaseLayout>

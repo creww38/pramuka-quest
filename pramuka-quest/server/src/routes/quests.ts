@@ -1,26 +1,49 @@
 import { Router } from "express";
+import { QUESTS } from "../data.js";
+import { requireAuth, type AuthedRequest } from "../middleware/auth.js";
+import { levelOf, saveStore, touchUser } from "../store.js";
 
 const router = Router();
 
-const QUESTS = [
-  { id: "q1", type: "daily", title: "Baca 1 artikel", xpReward: 10, targetCount: 1, actionKey: "read_article" },
-  { id: "q2", type: "daily", title: "Pelajari 1 SKU", xpReward: 20, targetCount: 1, actionKey: "learn_sku" },
-  { id: "q3", type: "daily", title: "Jawab 5 soal", xpReward: 30, targetCount: 5, actionKey: "answer_quiz" },
-  { id: "q4", type: "daily", title: "Pelajari 1 teknik", xpReward: 15, targetCount: 1, actionKey: "learn_technique" },
-  { id: "q5", type: "weekly", title: "Baca 5 artikel", xpReward: 100, targetCount: 5, actionKey: "read_article" },
-  { id: "q6", type: "weekly", title: "Selesaikan 3 materi", xpReward: 100, targetCount: 3, actionKey: "complete_material" },
-];
+function periodKey(type: string, d = new Date()) {
+  if (type === "daily") {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+  const week = Math.ceil(((date.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+  return `${date.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
 
-router.get("/", (_req, res) => {
-  res.json({ data: QUESTS });
+router.get("/", (req, res) => {
+  const type = String(req.query.type || "");
+  const items = type ? QUESTS.filter((q) => q.type === type) : QUESTS;
+  res.json({ data: items, total: items.length });
 });
 
-router.post("/:id/complete", (req, res) => {
+router.post("/:id/complete", requireAuth, (req: AuthedRequest, res) => {
+  const quest = QUESTS.find((q) => q.id === req.params.id);
+  if (!quest) return res.status(404).json({ error: "Quest tidak ditemukan" });
+
+  const claimKey = `${quest.id}@${periodKey(quest.type)}`;
+  if (req.user!.questClaims.includes(claimKey)) {
+    return res.status(409).json({ error: "Quest ini sudah diklaim pada periode ini" });
+  }
+  req.user!.questClaims.push(claimKey);
+  req.user!.xp += quest.xpReward;
+  touchUser(req.user!);
+  saveStore();
+  const level = levelOf(req.user!.xp);
   res.json({
     data: {
-      questId: req.params.id,
+      questId: quest.id,
       completedAt: new Date().toISOString(),
-      xpAwarded: 25,
+      xpAwarded: quest.xpReward,
+      totalXp: req.user!.xp,
+      level: level.level,
+      levelName: level.name,
     },
   });
 });

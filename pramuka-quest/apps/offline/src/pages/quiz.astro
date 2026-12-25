@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { QUIZ } from "../data/content";
+
+const categories = ["semua", ...new Set(QUIZ.map((q) => q.category))];
+---
+
+<BaseLayout title="Quiz - Pramuka Quest">
+  <div class="container">
+    <div class="section-title" style="padding:0;"><h2>Quiz Pramuka</h2><span class="line"></span></div>
+    <p class="mono" style="opacity:.7; margin-bottom:18px;">
+      {QUIZ.length} SOAL - SKOR TERBAIK <span data-bind="quizBest">-</span> - <span data-bind="quizSessions">0</span> SESI SELESAI
+    </p>
+
+    <div id="quiz-root">
+      <section data-quiz-start>
+        <div class="item" style="--c:var(--violet); color:var(--paper);">
+          <div class="item-body">
+            <div class="item-head"><h3>Pilih Kategori</h3><span class="price-tag" style="background:var(--paper); color:var(--ink);">+5 XP / BENAR</span></div>
+            <p class="description" style="color:var(--paper);">
+              Satu sesi berisi sampai 10 soal acak. Jawaban benar bernilai 5 XP,
+              dan sesi sempurna tanpa salah dapat bonus 20 XP.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+              {categories.map((cat) => (
+                <button class="btn btn-yellow" type="button" data-quiz-start-category={cat}>
+                  {cat === "semua" ? "Semua Kategori" : cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-quiz-play style="display:none;">
+        <div class="item" style="--c:var(--paper);">
+          <div class="item-body">
+            <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <span class="mono" data-quiz-counter>Soal 1</span>
+              <span class="rarity-badge rare" data-quiz-category>Kategori</span>
+            </div>
+            <div class="progress progress-violet"><span data-quiz-progress></span></div>
+            <h3 class="quiz-question" data-quiz-question></h3>
+            <div class="quiz-options" data-quiz-options></div>
+            <p class="quiz-explain" data-quiz-explain style="display:none;"></p>
+            <div class="card-actions">
+              <button class="btn btn-violet btn-block" type="button" data-quiz-next style="display:none;">Soal Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-quiz-result style="display:none;">
+        <div class="empty-state" style="background:var(--lime);">
+          <div class="big-mark" data-quiz-score>0/0</div>
+          <h3 data-quiz-pct>0% benar</h3>
+          <p data-quiz-message></p>
+          <p><span class="xp-tag" data-quiz-xp>+0 XP</span></p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
+            <button class="btn btn-violet" type="button" data-quiz-again>Main Lagi</button>
+            <a href="/quest" class="btn btn-yellow">Lihat Quest</a>
+            <a href="/dashboard" class="btn">Dashboard</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="application/json" id="quiz-data" set:html={JSON.stringify(QUIZ)}></script>
+  </div>
+</BaseLayout>

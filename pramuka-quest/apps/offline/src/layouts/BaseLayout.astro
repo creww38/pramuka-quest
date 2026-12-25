@@ -1,11 +1,12 @@
 ---
 import "../styles/global.css";
 
-interface Props {
-  title?: string;
-}
+interface Props { title?: string; description?: string }
 
-const { title = "Pramuka Quest" } = Astro.props;
+const {
+  title = "Pramuka Quest",
+  description = "Platform pembelajaran Pramuka berbasis gamifikasi. Belajar SKU, SKK, sandi, dan teknik kepramukaan, kumpulkan XP, dan raih achievement - bekerja offline.",
+} = Astro.props;
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
@@ -13,31 +14,48 @@ const navItems = [
   { href: "/skk", label: "SKK" },
   { href: "/saku", label: "Saku" },
   { href: "/quest", label: "Quest" },
-  { href: "/achievements", label: "Achievement" },
+  { href: "/quiz", label: "Quiz" },
   { href: "/artikel", label: "Artikel" },
+  { href: "/achievements", label: "Achievement" },
+  { href: "/leaderboard", label: "Leaderboard" },
+  { href: "/profile", label: "Profil" },
+];
+
+const bottomNav = [
+  { href: "/", label: "Beranda", icon: "HOME" },
+  { href: "/sku", label: "SKU", icon: "SKU" },
+  { href: "/quest", label: "Quest", icon: "QUEST" },
+  { href: "/saku", label: "Saku", icon: "SAKU" },
+  { href: "/profile", label: "Profil", icon: "PROFIL" },
 ];
 
 const currentPath = Astro.url.pathname;
+const isActive = (href: string) => (href === "/" ? currentPath === "/" : currentPath.startsWith(href));
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#ece7ff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Pramuka Quest" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <title>{title}</title>
     <script is:inline>
       (function () {
         try {
-          if (localStorage.getItem("pq-theme") === "dark") {
+          var saved = localStorage.getItem("pq-theme");
+          if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
             document.documentElement.setAttribute("data-theme", "dark");
           }
         } catch (e) {}
@@ -45,108 +63,104 @@ const currentPath = Astro.url.pathname;
     </script>
   </head>
   <body>
-    <div class="marquee">
+    <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>SELAMAT DATANG DI PRAMUKA QUEST</span>
-        <span>BELAJAR SKU &amp; SKK JADI MUDAH</span>
-        <span>KUMPULKAN XP DAN RAIH BADGE</span>
-        <span>BEKERJA OFFLINE KAPAN SAJA</span>
-        <span>SELAMAT DATANG DI PRAMUKA QUEST</span>
-        <span>BELAJAR SKU &amp; SKK JADI MUDAH</span>
-        <span>KUMPULKAN XP DAN RAIH BADGE</span>
-        <span>BEKERJA OFFLINE KAPAN SAJA</span>
+        <span>SELAMAT DATANG DI PRAMUKA QUEST</span><span>BELAJAR SKU &amp; SKK JADI MUDAH</span>
+        <span>KUMPULKAN XP DAN RAIH BADGE</span><span>BEKERJA OFFLINE KAPAN SAJA</span>
+        <span>SELAMAT DATANG DI PRAMUKA QUEST</span><span>BELAJAR SKU &amp; SKK JADI MUDAH</span>
+        <span>KUMPULKAN XP DAN RAIH BADGE</span><span>BEKERJA OFFLINE KAPAN SAJA</span>
       </div>
     </div>
 
     <header class="site-header">
-      <a href="/" class="logo" aria-label="Pramuka Quest">
+      <a href="/" class="logo" aria-label="Pramuka Quest - Beranda">
         <span class="logo-icon">
-          <svg viewBox="0 0 512 512" width="22" aria-hidden="true">
-            <path d="M127.1 146.5c1.3 7.7 8 13.5 16 13.5h16.5c9.8 0 17.6-8.5 16.3-18-3.8-28.2-16.4-54.2-36.6-74.7-14.4-14.7-23.6-33.3-26.4-53.5C111.8 5.9 105 0 96.8 0H80.4C70.6 0 63 8.5 64.1 18c3.9 31.9 18 61.3 40.6 84.4 12 12.2 19.7 27.5 22.4 44.1zm112 0c1.3 7.7 8 13.5 16 13.5h16.5c9.8 0 17.6-8.5 16.3-18-3.8-28.2-16.4-54.2-36.6-74.7-14.4-14.7-23.6-33.3-26.4-53.5C223.8 5.9 217 0 208.8 0h-16.4c-9.8 0-17.5 8.5-16.3 18 3.9 31.9 18 61.3 40.6 84.4 12 12.2 19.7 27.5 22.4 44.1zM400 192H32c-17.7 0-32 14.3-32 32v192c0 53 43 96 96 96h192c53 0 96-43 96-96h16c61.8 0 112-50.2 112-112s-50.2-112-112-112zm0 160h-16v-96h16c26.5 0 48 21.5 48 48s-21.5 48-48 48z" />
+          <svg viewBox="0 0 100 100" width="24" height="24" aria-hidden="true">
+            <path d="M50 12 L92 84 L8 84 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" />
+            <path d="M50 42 L70 84 L30 84 Z" fill="currentColor" />
           </svg>
         </span>
         Pramuka Quest
       </a>
-
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Navigasi utama">
         {navItems.map((item) => (
-          <a
-            href={item.href}
-            class={currentPath.startsWith(item.href) && item.href !== "/" ? "active" : ""}
-          >
-            {item.label}
-          </a>
+          <a href={item.href} class={isActive(item.href) ? "active" : ""} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
         ))}
       </nav>
-
       <div class="header-actions">
-        <button id="theme-toggle" class="theme-btn" aria-label="Ganti tema">
-          THEME
+        <a class="xp-chip" href="/dashboard" aria-label="XP dan level kamu">
+          <span class="xp-chip-level">LV <span data-bind="level">1</span></span>
+          <span><span data-bind="xp">0</span> XP</span>
+        </a>
+        <button class="sync-btn" data-status="online" id="sync-btn" type="button" aria-label="Status koneksi">
+          <span class="dot"></span><span id="sync-label">ONLINE</span>
         </button>
-        <button class="sync-btn" data-status="online" id="sync-btn" aria-label="Status sinkronisasi">
-          <span class="dot"></span>
-          <span id="sync-label">ONLINE</span>
-        </button>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Ganti tema terang atau gelap">TEMA</button>
       </div>
     </header>
 
-    <main>
-      <slot />
-    </main>
+    <main><slot /></main>
 
     <footer class="site-footer">
       <div class="ft-big">PRAMUKA<br />QUEST</div>
       <div class="ft-cols">
         <div>
           <h4>BELAJAR</h4>
-          <a href="/sku">SKU</a>
-          <a href="/skk">SKK</a>
-          <a href="/saku">Saku Pramuka</a>
+          <a href="/sku">SKU</a><a href="/skk">SKK</a><a href="/saku">Saku Pramuka</a><a href="/artikel">Artikel</a>
         </div>
         <div>
           <h4>PROGRESS</h4>
-          <a href="/dashboard">Dashboard</a>
-          <a href="/quest">Quest</a>
-          <a href="/achievements">Achievement</a>
+          <a href="/dashboard">Dashboard</a><a href="/quest">Quest</a><a href="/quiz">Quiz</a><a href="/achievements">Achievement</a>
         </div>
         <div>
           <h4>LAINNYA</h4>
-          <a href="/artikel">Artikel</a>
-          <a href="/leaderboard">Leaderboard</a>
-          <a href="/profile">Profil</a>
+          <a href="/leaderboard">Leaderboard</a><a href="/bookmarks">Bookmark</a><a href="/profile">Profil</a>
         </div>
       </div>
-      <div class="ft-note">
-        PRAMUKA QUEST - PLATFORM BELAJAR PRAMUKA BERBASIS GAMIFIKASI - BEKERJA OFFLINE
-      </div>
+      <div class="ft-note">PRAMUKA QUEST - PLATFORM BELAJAR PRAMUKA BERBASIS GAMIFIKASI - BEKERJA OFFLINE - PROGRESS TERSIMPAN DI PERANGKATMU</div>
     </footer>
 
-    <nav class="bottom-nav">
-      <a href="/" class={currentPath === "/" ? "active" : ""}>
-        <span class="nav-icon">HOME</span>
-      </a>
-      <a href="/sku" class={currentPath.startsWith("/sku") ? "active" : ""}>
-        <span class="nav-icon">SKU</span>
-      </a>
-      <a href="/quest" class={currentPath.startsWith("/quest") ? "active" : ""}>
-        <span class="nav-icon">QUEST</span>
-      </a>
-      <a href="/saku" class={currentPath.startsWith("/saku") ? "active" : ""}>
-        <span class="nav-icon">SAKU</span>
-      </a>
-      <a href="/profile" class={currentPath.startsWith("/profile") ? "active" : ""}>
-        <span class="nav-icon">PROFIL</span>
-      </a>
+    <nav class="bottom-nav" aria-label="Navigasi bawah">
+      {bottomNav.map((item) => (
+        <a href={item.href} class={isActive(item.href) ? "active" : ""} aria-current={isActive(item.href) ? "page" : undefined}>
+          <span class="nav-icon">{item.icon}</span><span>{item.label}</span>
+        </a>
+      ))}
     </nav>
 
-    <div class="toast" id="toast"><span id="toast-text">Tersimpan!</span></div>
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-handle"></div>
+      <p class="sheet-kicker" data-sheet-kicker></p>
+      <h2 class="sheet-title" id="sheet-title" data-sheet-title></h2>
+      <p class="sheet-body" data-sheet-body></p>
+      <ol class="sheet-steps" data-sheet-steps></ol>
+      <div class="sheet-actions">
+        <button class="btn btn-violet" type="button" data-sheet-action style="display:none;"></button>
+        <button class="btn btn-yellow" type="button" data-sheet-bookmark style="display:none;">Simpan</button>
+        <button class="btn" type="button" data-sheet-close>Tutup</button>
+      </div>
+    </section>
+
+    <div class="dialog-backdrop" id="dialog-backdrop"></div>
+    <section class="dialog" id="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h3 id="dialog-title" data-dialog-title></h3>
+      <p data-dialog-body></p>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-dialog-cancel>Batal</button>
+        <button class="btn btn-pink" type="button" data-dialog-confirm>Ya</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text">Tersimpan!</span></div>
 
     <script>
       import { registerSyncStatus } from "../sync/syncStatus";
+      import "../lib/app";
+
       registerSyncStatus();
 
-      const themeBtn = document.getElementById("theme-toggle");
-      themeBtn?.addEventListener("click", () => {
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         if (isDark) {
           document.documentElement.removeAttribute("data-theme");
@@ -155,6 +169,7 @@ const currentPath = Astro.url.pathname;
           document.documentElement.setAttribute("data-theme", "dark");
           localStorage.setItem("pq-theme", "dark");
         }
+        document.querySelectorAll<HTMLInputElement>("[data-theme-switch]").forEach((sw) => (sw.checked = !isDark));
       });
 
       if ("serviceWorker" in navigator) {
@@ -162,15 +177,6 @@ const currentPath = Astro.url.pathname;
           navigator.serviceWorker.register("/sw.js").catch(() => {});
         });
       }
-
-      (window as any).showToast = (msg: string) => {
-        const toast = document.getElementById("toast");
-        const text = document.getElementById("toast-text");
-        if (!toast || !text) return;
-        text.textContent = msg;
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2200);
-      };
     </script>
   </body>
 </html>

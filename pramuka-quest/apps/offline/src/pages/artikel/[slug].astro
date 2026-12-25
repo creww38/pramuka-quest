@@ -1,48 +1,57 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ARTICLES } from "../../data/content";
 
-const { slug } = Astro.params;
-const titles: Record<string, string> = {
-  "sejarah-pramuka-dunia": "Sejarah Pramuka Dunia",
-  "cara-membaca-morse": "Cara Membaca Sandi Morse",
-};
-const title = titles[slug || ""] || "Artikel";
+export function getStaticPaths() {
+  return ARTICLES.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const related = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 2);
 ---
 
-<BaseLayout title={`${title} - Pramuka Quest`}>
+<BaseLayout title={`${article.title} - Pramuka Quest`} description={article.excerpt}>
   <div class="container">
-    <a href="/artikel" class="btn btn-sm btn-yellow" style="margin-bottom:20px;">
-      Kembali
-    </a>
+    <a href="/artikel" class="btn btn-sm btn-yellow" style="margin-bottom:20px;">Kembali ke Artikel</a>
 
-    <article class="item" style="--c:var(--paper)">
+    <article class="item" style={`--c:${article.color}`}>
       <div class="item-media" style="aspect-ratio:2/1;">
-        <figure><div class="icon-lg">ARTIKEL</div></figure>
+        <span class={`tag ${article.tag}`}>{article.tagLabel}</span>
+        <span class="done-badge" data-read-badge={article.slug} style="display:none;">SUDAH DIBACA</span>
+        <figure><div class="icon-lg">{article.mark}</div></figure>
       </div>
-      <div class="item-body">
+      <div class="item-body" style="background:var(--paper);">
         <div class="item-head">
-          <h3 style="font-size:2rem;">{title}</h3>
-          <span class="xp-tag">+10 XP</span>
+          <h3 style="font-size:clamp(1.7rem, 6vw, 2.4rem); line-height:1.05;">{article.title}</h3>
+          <span class="xp-tag">+{article.xp} XP</span>
         </div>
-        <p class="mono" style="opacity:.7;">KAK ADMIN - 6 MENIT BACA</p>
+        <p class="mono" style="opacity:.7;">{article.category.toUpperCase()} - {article.minutes} MENIT BACA - BISA DIBACA OFFLINE</p>
         <hr />
-        <p>
-          Ini adalah konten artikel contoh. Pada produksi, konten diambil dari
-          Supabase dan di-cache di PouchDB untuk dibaca offline.
-        </p>
-        <p>
-          Pramuka Quest menyediakan banyak artikel seputar teknik kepramukaan,
-          sejarah, hingga P3K. Semua artikel tersedia offline setelah dibaca
-          pertama kali.
-        </p>
-        <div class="item" style="--c:var(--lime); margin-top:16px;">
-          <div class="item-body">
-            <p style="margin:0; font-weight:700;">
-              ARTIKEL SELESAI DIBACA - <span class="xp-tag">+10 XP</span>
-            </p>
-          </div>
+        <div class="article-body">
+          {article.body.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="card-actions" style="margin-top:10px;">
+          <button class="btn btn-violet" type="button" data-mark-read={article.slug}>Tandai Selesai Dibaca (+{article.xp} XP)</button>
+          <button class="btn btn-yellow" type="button" data-bookmark={`artikel:${article.slug}`} aria-pressed="false">Simpan</button>
+          <a href="/quiz" class="btn">Uji dengan Quiz</a>
         </div>
       </div>
     </article>
+
+    <div class="section-title" style="padding:0; margin-top:36px;"><h2>Baca Juga</h2><span class="line"></span></div>
+    <div class="grid grid-2" style="padding:0;">
+      {related.map((a) => (
+        <a href={`/artikel/${a.slug}`} class="item item-wide" style={`--c:${a.color}`}>
+          <div class="item-media">
+            <span class="done-badge" data-read-badge={a.slug} style="display:none;">SUDAH DIBACA</span>
+            <figure><div class="icon-lg">{a.mark}</div></figure>
+          </div>
+          <div class="item-body">
+            <div class="item-head"><h3>{a.title}</h3><span class="xp-tag">+{a.xp} XP</span></div>
+            <p class="description">{a.excerpt}</p>
+          </div>
+        </a>
+      ))}
+    </div>
   </div>
 </BaseLayout>

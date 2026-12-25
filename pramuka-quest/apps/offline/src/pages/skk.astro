@@ -1,47 +1,64 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { SKK } from "../data/content";
 
-const categories = [
-  { name: "Kesehatan",          code: "KES", color: "var(--pink)" },
-  { name: "Teknologi",          code: "TEK", color: "var(--violet)" },
-  { name: "Seni",               code: "SEN", color: "var(--orange)" },
-  { name: "Olahraga",           code: "OLA", color: "var(--lime)" },
-  { name: "Lingkungan",         code: "LIN", color: "var(--teal)" },
-  { name: "Komunikasi",         code: "KOM", color: "var(--yellow)" },
-  { name: "Pertanian",          code: "TAN", color: "var(--orange)" },
-  { name: "Patriotisme",        code: "PAT", color: "var(--pink)" },
-  { name: "Teknik Kepramukaan", code: "TKN", color: "var(--violet)" },
-];
+const categories = ["semua", ...new Set(SKK.map((s) => s.category))];
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 ---
 
 <BaseLayout title="SKK - Pramuka Quest">
-  <div class="container">
-    <div class="section-title" style="padding:0;">
-      <h2>Syarat Kecakapan Khusus</h2>
-      <span class="line"></span>
-    </div>
+  <div class="container" data-filter-scope>
+    <div class="section-title" style="padding:0;"><h2>Syarat Kecakapan Khusus</h2><span class="line"></span></div>
+    <p class="mono" style="opacity:.7; margin-bottom:16px;">
+      <span data-filter-count></span> - <span data-bind="skkDone">0</span> DIKUASAI - PURWA / MADYA / UTAMA
+    </p>
 
     <div class="search-bar" style="padding:0;">
-      <input type="search" placeholder="Cari SKK (morse, P3K, renang...)" />
+      <input type="search" data-search-input placeholder="Cari SKK (morse, P3K, renang...)" aria-label="Cari SKK" />
     </div>
 
-    <div class="grid">
-      {categories.map((cat) => (
-        <a href="#" class="item" style={`--c:${cat.color}`}>
-          <div class="item-media">
-            <figure><div class="icon-lg">{cat.code}</div></figure>
-          </div>
+    <div class="pill-row" style="padding:0; margin-bottom:20px;">
+      {categories.map((cat, i) => (
+        <button type="button" class={`pill ${i === 0 ? "active" : ""}`} data-filter-btn={cat === "semua" ? "semua" : slug(cat)} aria-pressed={i === 0 ? "true" : "false"}>
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid" style="padding:0;">
+      {SKK.map((item) => (
+        <article
+          class="item materi-card"
+          style={`--c:${item.color}`}
+          data-materi-card={`skk:${item.id}`}
+          data-search-item
+          data-filter-value={slug(item.category)}
+          data-search-text={`${item.title} ${item.desc} ${item.category} ${item.level}`}
+        >
+          <span class="done-badge" data-done-badge style="display:none;">DIKUASAI</span>
           <div class="item-body">
             <div class="item-head">
-              <h3>{cat.name}</h3>
+              <div>
+                <span class="mono" style="opacity:.7; font-size:11px; text-transform:uppercase;">{item.category} - {item.level}</span>
+                <h3 style="margin-top:4px;">{item.title}</h3>
+              </div>
+              <span class="price-tag">+{item.xp} XP</span>
             </div>
-            <p class="description">Purwa / Madya / Utama</p>
-            <span class="tag" style="position:static; transform:none; align-self:flex-start;">
-              LIHAT
-            </span>
+            <p class="description">{item.desc}</p>
+            <div class="progress progress-pink"><span data-materi-progress></span></div>
+            <div class="card-actions">
+              <button class="btn btn-sm" type="button" data-open-sheet={`skk:${item.id}`}>Pelajari</button>
+              <button class="btn btn-sm btn-yellow" type="button" data-toggle-materi={`skk:${item.id}`} aria-pressed="false">Tandai Selesai</button>
+            </div>
           </div>
-        </a>
+        </article>
       ))}
+    </div>
+
+    <div class="empty-state" data-filter-empty style="display:none; margin-top:10px;">
+      <div class="big-mark">?</div>
+      <h3>Tidak Ketemu</h3>
+      <p>Tidak ada SKK yang cocok dengan pencarianmu. Coba kata kunci lain.</p>
     </div>
   </div>
 </BaseLayout>

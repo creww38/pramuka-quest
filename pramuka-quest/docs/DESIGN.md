@@ -36,3 +36,25 @@ Terinspirasi dari referensi neo-brutalist shop modern.
 - .tag, .xp-tag, .price-tag - badge rotasi
 - .rarity-badge - badge achievement
 - .bottom-nav - navigasi mobile
+
+## Komponen ExpoKit (adaptasi web, sama seperti GEMBBIRA)
+
+ExpoKit asli untuk Expo/React Native, jadi komponennya diadaptasi ke web
+dan di-skin ulang dengan Neo-Brutalism di atas:
+
+- `.bottom-nav` floating dengan safe-area untuk navigasi mobile
+- `.sheet` bottom sheet untuk detail SKU/SKK/Saku
+- `.segmented` segmented control untuk pilihan golongan
+- `.switch` switch untuk tema gelap dan pengaturan
+- `.dialog` dialog konfirmasi (reset progress, hapus anggota)
+- `.toast` toast sukses/info/error untuk XP dan quest
+- `.progress`, `.pill`, `.search-bar`, `.xp-chip` chip level/XP di app bar
+
+## Khusus mobile (<= 720px)
+
+- App bar ringkas: logo, chip LV/XP, tombol tema; marquee disembunyikan.
+- Konten satu kolom, statistik dashboard dua kolom, tombol aksi selebar kartu.
+- Pencarian dan segmented control sticky di bawah app bar.
+- Hero ringkas, footer ringkas, bottom nav floating di atas safe-area.
+- Target sentuh minimal 44-52px, input 16px agar tidak zoom otomatis di iOS.
+- Font tetap Syne (judul), Space Grotesk (isi), DM Mono (label).

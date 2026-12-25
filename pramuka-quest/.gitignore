@@ -10,3 +10,8 @@ build/
 .next/
 coverage/
 .pouchdb/
+
+# ikon PWA dibuat otomatis saat build
+apps/offline/public/icon-192.png
+apps/offline/public/icon-512.png
+apps/offline/public/icon-maskable-512.png

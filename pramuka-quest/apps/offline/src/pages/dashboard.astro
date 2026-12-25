@@ -4,88 +4,70 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout title="Dashboard - Pramuka Quest">
   <div class="container">
-    <div class="section-title" style="padding:0;">
-      <h2>Dashboard</h2>
-      <span class="line"></span>
-    </div>
+    <div class="section-title" style="padding:0;"><h2>Dashboard</h2><span class="line"></span></div>
 
     <div class="dash-card" style="margin-bottom:22px;">
       <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
-        <div class="dash-avatar">PM</div>
+        <div class="dash-avatar" data-bind="profileInitials">PM</div>
         <div style="flex:1; min-width:200px;">
-          <h2>Pramuka Muda</h2>
-          <p class="mono" style="opacity:.85; margin-top:6px;">
-            PENGGALANG - GUDEP 01.001
-          </p>
+          <h2 data-bind="profileName">Pramuka Muda</h2>
+          <p class="mono" style="opacity:.85; margin-top:6px; text-transform:uppercase;" data-bind="profileMeta">Penggalang</p>
           <span class="tag" style="position:static; display:inline-block; margin-top:10px; transform:none;">
-            LEVEL 8 - PETUALANG
+            LEVEL <span data-bind="level">1</span> - <span data-bind="levelName">Pemula</span>
           </span>
         </div>
+        <a href="/profile" class="btn btn-yellow btn-sm">Edit Profil</a>
       </div>
-
       <div style="margin-top:20px;">
         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
           <span class="mono">XP</span>
-          <span class="mono"><b>2,450 / 3,000</b></span>
+          <span class="mono"><b data-bind="xpNext">0 / 200 XP</b></span>
         </div>
-        <div class="progress"><span style="width:82%;"></span></div>
+        <div class="progress"><span data-bind-width="xp"></span></div>
       </div>
     </div>
 
-    <div class="grid">
-      <div class="item" style="--c:var(--yellow)">
+    <div class="grid" style="padding:0 0 10px;">
+      <a href="/sku" class="item" style="--c:var(--yellow)">
         <div class="item-body">
-          <div class="item-head"><h3>SKU</h3><span class="price-tag">80%</span></div>
-          <div class="progress progress-orange"><span style="width:80%;"></span></div>
-          <p class="description">8 dari 10 SKU selesai.</p>
+          <div class="item-head"><h3>SKU</h3><span class="price-tag" data-bind="skuPct">0%</span></div>
+          <div class="progress progress-orange"><span data-bind-width="sku"></span></div>
+          <p class="description"><span data-bind="skuGolonganDone">0</span> dari <span data-bind="skuGolonganTotal">0</span> SKU golonganmu selesai.</p>
         </div>
-      </div>
-
-      <div class="item" style="--c:var(--pink)">
+      </a>
+      <a href="/skk" class="item" style="--c:var(--pink)">
         <div class="item-body">
-          <div class="item-head"><h3>SKK</h3><span class="price-tag">60%</span></div>
-          <div class="progress progress-pink"><span style="width:60%;"></span></div>
-          <p class="description">6 dari 10 SKK dikuasai.</p>
+          <div class="item-head"><h3>SKK</h3><span class="price-tag" data-bind="skkPct">0%</span></div>
+          <div class="progress progress-pink"><span data-bind-width="skk"></span></div>
+          <p class="description"><span data-bind="skkDone">0</span> dari <span data-bind="skkTotal">0</span> SKK dikuasai.</p>
         </div>
-      </div>
-
-      <div class="item" style="--c:var(--orange)">
+      </a>
+      <a href="/quest" class="item" style="--c:var(--orange)">
         <div class="item-body">
-          <div class="item-head"><h3>Streak</h3><span class="price-tag">12D</span></div>
-          <p class="description">Kamu sudah belajar 12 hari berturut-turut.</p>
+          <div class="item-head"><h3>Streak</h3><span class="price-tag"><span data-bind="streak">0</span>D</span></div>
+          <p class="description">Kamu sudah belajar <span data-bind="streak">0</span> hari berturut-turut. Buka aplikasi tiap hari untuk menjaga streak.</p>
         </div>
-      </div>
-
-      <div class="item" style="--c:var(--teal)">
+      </a>
+      <a href="/quest" class="item" style="--c:var(--teal)">
         <div class="item-body">
-          <div class="item-head"><h3>Quest</h3><span class="price-tag">2/4</span></div>
-          <div class="progress progress-teal"><span style="width:50%;"></span></div>
-          <p class="description">2 dari 4 quest hari ini selesai.</p>
+          <div class="item-head"><h3>Quest Hari Ini</h3><span class="price-tag" data-bind="questToday">0/4</span></div>
+          <div class="progress progress-teal"><span data-bind-width="quest"></span></div>
+          <p class="description">Quest harian yang sudah kamu klaim hari ini.</p>
         </div>
-      </div>
+      </a>
     </div>
 
-    <div class="section-title" style="padding:0;">
-      <h2>Aktivitas</h2>
-      <span class="line"></span>
+    <div class="section-title" style="padding:0;"><h2>Lanjut Belajar</h2><span class="line"></span></div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:8px;">
+      <a href="/quiz" class="btn btn-violet">Ikuti Quiz</a>
+      <a href="/artikel" class="btn btn-yellow">Baca Artikel</a>
+      <a href="/saku" class="btn btn-lime">Saku Pramuka</a>
+      <a href="/achievements" class="btn">Achievement</a>
+      <a href="/leaderboard" class="btn">Leaderboard</a>
+      <a href="/bookmarks" class="btn">Bookmark (<span data-bind="bookmarkCount">0</span>)</a>
     </div>
 
-    <div class="quest-row">
-      <div class="q-title">
-        <b>SELESAI</b> - Membaca artikel Sandi Morse
-      </div>
-      <span class="q-xp">+10 XP</span>
-    </div>
-    <div class="quest-row">
-      <div class="q-title">
-        <b>QUEST</b> - Quest harian: Baca 1 artikel
-      </div>
-      <span class="q-xp">+25 XP</span>
-    </div>
-    <div class="quest-row">
-      <div class="q-title">
-        <b>BADGE</b> - Achievement baru: Bookworm
-      </div>
-    </div>
+    <div class="section-title" style="padding:0;"><h2>Aktivitas Terakhir</h2><span class="line"></span></div>
+    <div data-activity-list></div>
   </div>
 </BaseLayout>

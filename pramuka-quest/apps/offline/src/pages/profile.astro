@@ -1,65 +1,142 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { GOLONGAN } from "../data/content";
 ---
 
 <BaseLayout title="Profil - Pramuka Quest">
   <div class="container">
-    <div class="section-title" style="padding:0;">
-      <h2>Profil</h2>
-      <span class="line"></span>
-    </div>
+    <div class="section-title" style="padding:0;"><h2>Profil</h2><span class="line"></span></div>
 
     <div class="dash-card" style="background:var(--lime); color:var(--ink); margin-bottom:22px;">
       <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap;">
-        <div class="dash-avatar" style="background:var(--ink); color:var(--paper);">PM</div>
-        <div>
-          <h2 style="color:var(--ink);">Pramuka Muda</h2>
-          <p class="mono" style="opacity:.7; margin-top:4px;">
-            @PRAMUKA_MUDA - PENGGALANG - GUDEP 01.001
-          </p>
+        <div class="dash-avatar" style="background:var(--ink); color:var(--paper);" data-bind="profileInitials">PM</div>
+        <div style="flex:1; min-width:200px;">
+          <h2 style="color:var(--ink);" data-bind="profileName">Pramuka Muda</h2>
+          <p class="mono" style="opacity:.75; margin-top:4px; text-transform:uppercase;" data-bind="profileMeta">Penggalang</p>
+          <span class="tag" style="position:static; display:inline-block; margin-top:10px; transform:none;">
+            LEVEL <span data-bind="level">1</span> - <span data-bind="levelName">Pemula</span>
+          </span>
         </div>
+        <button class="btn btn-violet" type="button" data-install-app style="display:none;">Install Aplikasi</button>
       </div>
     </div>
 
-    <div class="grid">
+    <div class="grid" style="padding:0 0 10px;">
       <div class="stat-block" style="--c:var(--yellow)">
-        <div class="stat-value">8</div>
+        <div class="stat-value" data-bind="level">1</div>
         <div class="stat-label">LEVEL</div>
       </div>
       <div class="stat-block" style="--c:var(--pink)">
-        <div class="stat-value">2450</div>
+        <div class="stat-value" data-bind="xp">0</div>
         <div class="stat-label">XP</div>
       </div>
       <div class="stat-block" style="--c:var(--orange)">
-        <div class="stat-value">12</div>
-        <div class="stat-label">STREAK</div>
+        <div class="stat-value" data-bind="streak">0</div>
+        <div class="stat-label">STREAK HARI</div>
       </div>
       <div class="stat-block" style="--c:var(--teal)">
-        <div class="stat-value">6</div>
+        <div class="stat-value"><span data-bind="achievementUnlocked">0</span>/<span data-bind="achievementTotal">0</span></div>
         <div class="stat-label">BADGE</div>
+      </div>
+    </div>
+
+    <div class="item" style="--c:var(--paper); margin-top:12px;">
+      <div class="item-body">
+        <h3>Statistik Belajar</h3>
+        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+          <span class="mono">SKU GOLONGANMU</span>
+          <b><span data-bind="skuGolonganDone">0</span> / <span data-bind="skuGolonganTotal">0</span></b>
+        </div>
+        <div class="progress" style="margin-top:6px;"><span data-bind-width="sku"></span></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:16px;">
+          <span class="mono">SKK DIKUASAI</span>
+          <b><span data-bind="skkDone">0</span> / <span data-bind="skkTotal">0</span></b>
+        </div>
+        <div class="progress progress-pink" style="margin-top:6px;"><span data-bind-width="skk"></span></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:16px;">
+          <span class="mono">ACHIEVEMENT</span>
+          <b><span data-bind="achievementUnlocked">0</span> / <span data-bind="achievementTotal">0</span></b>
+        </div>
+        <div class="progress progress-teal" style="margin-top:6px;"><span data-bind-width="achievement"></span></div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:16px;">
+          <span class="mono">ARTIKEL DIBACA</span>
+          <b><span data-bind="articleRead">0</span> / <span data-bind="articleTotal">0</span></b>
+        </div>
+        <div class="progress progress-orange" style="margin-top:6px;"><span data-bind-width="quest"></span></div>
       </div>
     </div>
 
     <div class="item" style="--c:var(--paper); margin-top:22px;">
       <div class="item-body">
-        <h3>Statistik Belajar</h3>
-        <div style="display:flex; justify-content:space-between; margin-top:12px;">
-          <span class="mono">SKU SELESAI</span>
-          <b>8 / 10</b>
-        </div>
-        <div class="progress" style="margin-top:6px;"><span style="width:80%;"></span></div>
+        <h3>Edit Profil</h3>
+        <form data-profile-form>
+          <div class="form-grid">
+            <div class="field">
+              <label for="profile-name">Nama</label>
+              <input id="profile-name" name="name" type="text" maxlength="40" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="profile-golongan">Golongan</label>
+              <select id="profile-golongan" name="golongan">
+                {GOLONGAN.map((g) => <option value={g.id}>{g.label} ({g.usia})</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="profile-regu">Regu / Sangga / Barung</label>
+              <input id="profile-regu" name="regu" type="text" maxlength="40" placeholder="Mis. Regu Elang" />
+            </div>
+            <div class="field">
+              <label for="profile-gudep">Nomor gugus depan</label>
+              <input id="profile-gudep" name="gudep" type="text" maxlength="20" placeholder="Mis. 01.001" />
+            </div>
+          </div>
+          <div class="card-actions" style="margin-top:16px;">
+            <button class="btn btn-violet" type="submit">Simpan Profil</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
-        <div style="display:flex; justify-content:space-between; margin-top:16px;">
-          <span class="mono">SKK DIKUASAI</span>
-          <b>6 / 10</b>
+    <div class="item" style="--c:var(--paper); margin-top:22px;">
+      <div class="item-body">
+        <h3>Pengaturan</h3>
+        <div class="switch-row">
+          <div>
+            <b>Tema gelap</b>
+            <p class="description">Nyaman di mata saat latihan malam atau di tenda.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-theme-switch aria-label="Aktifkan tema gelap" />
+            <span class="track"></span>
+          </label>
         </div>
-        <div class="progress progress-pink" style="margin-top:6px;"><span style="width:60%;"></span></div>
-
-        <div style="display:flex; justify-content:space-between; margin-top:16px;">
-          <span class="mono">ACHIEVEMENT</span>
-          <b>6 / 15</b>
+        <div class="switch-row">
+          <div>
+            <b>Ekspor progress</b>
+            <p class="description">Unduh file JSON berisi XP dan progressmu untuk cadangan atau pindah HP.</p>
+          </div>
+          <button class="btn btn-sm btn-yellow" type="button" data-export-progress>Ekspor</button>
         </div>
-        <div class="progress progress-teal" style="margin-top:6px;"><span style="width:40%;"></span></div>
+        <div class="switch-row">
+          <div>
+            <b>Impor progress</b>
+            <p class="description">Pulihkan progress dari file JSON yang pernah diekspor.</p>
+          </div>
+          <label class="btn btn-sm btn-teal" style="cursor:pointer;">
+            Impor
+            <input type="file" accept="application/json" data-import-progress style="display:none;" />
+          </label>
+        </div>
+        <div class="switch-row">
+          <div>
+            <b>Reset progress</b>
+            <p class="description">Hapus XP, checklist, bookmark, dan streak di perangkat ini.</p>
+          </div>
+          <button class="btn btn-sm btn-pink" type="button" data-reset-progress>Reset</button>
+        </div>
       </div>
     </div>
   </div>

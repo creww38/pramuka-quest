@@ -1,15 +1,13 @@
-import PouchDB from "pouchdb-browser";
+/* Penyimpanan dokumen lokal sederhana berbasis localStorage.
+   Path file dipertahankan dari versi PouchDB lama agar impor lama tetap
+   bekerja, tetapi tidak lagi membutuhkan dependency PouchDB.
+   Progress utama aplikasi disimpan oleh src/lib/app.ts. */
 
-export const db = new PouchDB("pramuka-quest");
+const PREFIX = "pramuka-quest-doc:";
 
 export async function putLocal<T extends { _id: string }>(doc: T) {
   try {
-    const existing = await db.get(doc._id).catch(() => null);
-    if (existing) {
-      await db.put({ ...existing, ...doc });
-    } else {
-      await db.put(doc);
-    }
+    localStorage.setItem(PREFIX + doc._id, JSON.stringify(doc));
   } catch (e) {
     console.error("putLocal error", e);
   }
@@ -17,15 +15,26 @@ export async function putLocal<T extends { _id: string }>(doc: T) {
 
 export async function getLocal<T>(id: string): Promise<T | null> {
   try {
-    return (await db.get(id)) as T;
+    const raw = localStorage.getItem(PREFIX + id);
+    return raw ? (JSON.parse(raw) as T) : null;
   } catch {
     return null;
   }
 }
 
 export async function allLocal<T>(prefix?: string): Promise<T[]> {
-  const result = await db.allDocs({ include_docs: true });
-  return result.rows
-    .map((r) => r.doc as T)
-    .filter((d: any) => (prefix ? d._id?.startsWith(prefix) : true));
+  const results: T[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key?.startsWith(PREFIX)) continue;
+      const id = key.slice(PREFIX.length);
+      if (prefix && !id.startsWith(prefix)) continue;
+      const raw = localStorage.getItem(key);
+      if (raw) results.push(JSON.parse(raw) as T);
+    }
+  } catch (e) {
+    console.error("allLocal error", e);
+  }
+  return results;
 }

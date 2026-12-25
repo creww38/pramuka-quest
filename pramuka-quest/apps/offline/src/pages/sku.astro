@@ -1,54 +1,62 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const skuList = [
-  { no: 1, title: "Memahami Tri Satya",     desc: "Mengenal janji dan komitmen Pramuka.",       progress: 100, color: "var(--lime)" },
-  { no: 2, title: "Memahami Dasa Darma",    desc: "Sepuluh sikap Pramuka sejati.",              progress: 80,  color: "var(--yellow)" },
-  { no: 3, title: "Simpul Dasar",           desc: "Simpul hidup, mati, dan pangkal.",           progress: 60,  color: "var(--pink)" },
-  { no: 4, title: "Sandi Morse",            desc: "Membaca dan mengirim pesan morse.",          progress: 40,  color: "var(--teal)" },
-  { no: 5, title: "Sandi Semaphore",        desc: "Mengirim pesan menggunakan bendera.",        progress: 20,  color: "var(--orange)" },
-  { no: 6, title: "Pertolongan Pertama",    desc: "Penanganan luka dan cedera ringan.",         progress: 0,   color: "var(--violet)" },
-];
+import { GOLONGAN, SKU } from "../data/content";
 ---
 
 <BaseLayout title="SKU - Pramuka Quest">
-  <div class="container">
-    <div class="section-title" style="padding:0;">
-      <h2>Syarat Kecakapan Umum</h2>
-      <span class="line"></span>
+  <div class="container" data-filter-scope>
+    <div class="section-title" style="padding:0;"><h2>Syarat Kecakapan Umum</h2><span class="line"></span></div>
+    <p class="mono" style="opacity:.7; margin-bottom:16px;">
+      <span data-filter-count></span> - <span data-bind="skuDone">0</span> SELESAI - PENILAIAN RESMI OLEH PEMBINA
+    </p>
+
+    <div class="segmented" role="group" aria-label="Pilih golongan" style="margin-bottom:16px;">
+      {GOLONGAN.map((g) => (
+        <button type="button" data-filter-btn={g.id} data-golongan-default aria-pressed="false">{g.label}</button>
+      ))}
+      <button type="button" data-filter-btn="semua" aria-pressed="false">Semua</button>
     </div>
 
-    <div class="pill-row" style="padding:0; margin-bottom:20px;">
-      <button class="pill">siaga</button>
-      <button class="pill active">penggalang</button>
-      <button class="pill">penegak</button>
-      <button class="pill">pandega</button>
+    <div class="search-bar" style="padding:0;">
+      <input type="search" data-search-input placeholder="Cari SKU (morse, simpul, kompas...)" aria-label="Cari SKU" />
     </div>
 
-    <div class="grid">
-      {skuList.map((sku) => (
-        <article class="item" style={`--c:${sku.color}`}>
+    <div class="grid" style="padding:0;">
+      {SKU.map((item) => (
+        <article
+          class="item materi-card"
+          style={`--c:${item.color}`}
+          data-materi-card={`sku:${item.id}`}
+          data-search-item
+          data-filter-value={item.golongan}
+          data-search-text={`${item.title} ${item.desc} ${item.golongan}`}
+        >
+          <span class="done-badge" data-done-badge style="display:none;">SELESAI</span>
           <div class="item-body">
             <div class="item-head">
               <div>
-                <span class="mono" style="opacity:.7; font-size:11px;">
-                  SKU #{String(sku.no).padStart(2, "0")}
+                <span class="mono" style="opacity:.7; font-size:11px; text-transform:uppercase;">
+                  SKU {item.golongan} #{String(item.no).padStart(2, "0")}
                 </span>
-                <h3 style="margin-top:4px;">{sku.title}</h3>
+                <h3 style="margin-top:4px;">{item.title}</h3>
               </div>
-              {sku.progress === 100
-                ? <span class="tag tag-done" style="position:static; transform:none;">SELESAI</span>
-                : <span class="price-tag">{sku.progress}%</span>}
+              <span class="price-tag">+{item.xp} XP</span>
             </div>
-            <p class="description">{sku.desc}</p>
-            <div class="progress"><span style={`width:${sku.progress}%`}></span></div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-              <a href="#" class="btn btn-sm">Pelajari</a>
-              <a href="#" class="btn btn-sm btn-yellow">Tantangan</a>
+            <p class="description">{item.desc}</p>
+            <div class="progress"><span data-materi-progress></span></div>
+            <div class="card-actions">
+              <button class="btn btn-sm" type="button" data-open-sheet={`sku:${item.id}`}>Pelajari</button>
+              <button class="btn btn-sm btn-yellow" type="button" data-toggle-materi={`sku:${item.id}`} aria-pressed="false">Tandai Selesai</button>
             </div>
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="empty-state" data-filter-empty style="display:none; margin-top:10px;">
+      <div class="big-mark">?</div>
+      <h3>Tidak Ketemu</h3>
+      <p>Tidak ada SKU yang cocok dengan pencarianmu. Coba kata kunci lain.</p>
     </div>
   </div>
 </BaseLayout>

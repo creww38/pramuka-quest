@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Offline - Pramuka Quest">
+  <div class="container">
+    <div class="empty-state" style="background:var(--teal);">
+      <div class="big-mark">OFF</div>
+      <h3>Kamu Sedang Offline</h3>
+      <p>
+        Halaman ini belum tersimpan di perangkatmu. Halaman yang pernah kamu buka,
+        termasuk Saku Pramuka, SKU, dan artikel, tetap bisa dibuka tanpa internet.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="/saku" class="btn btn-violet">Saku Pramuka</a>
+        <a href="/dashboard" class="btn btn-yellow">Dashboard</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
